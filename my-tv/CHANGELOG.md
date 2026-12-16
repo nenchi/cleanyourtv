@@ -3,6 +3,13 @@
 Versions of this TV setup, newest first. Each one is a git tag (`v1.0`, `v1.1`, ...) on the
 `philips-55oled808` branch; README.md, "Versions", says how to make the next one.
 
+## v1.2 (2026-12-16)
+
+- Dock: YouTube patched with BirdyTV (`app.birdytv.android.youtube.tv`) replaces TizenTube; order now Emby,
+  JellyWatch, YouTube, Netflix, Spotify, Tidal, SkyShowtime. The remote's YouTube button still opens TizenTube.
+- `install-launcher.ps1` restarts the Home-key helper after a reinstall: Android had left it enabled but not
+  running, so Google TV's home kept the Home button.
+
 ## v1.1 (2026-11-27)
 
 - `my-tv/PROMPT.md`: a prompt for an AI assistant to apply this setup to another 55OLED808, asking about the

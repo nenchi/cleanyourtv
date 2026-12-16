@@ -18,9 +18,9 @@
 
     <!-- Apps pinned to the dock row at the bottom, in this order. Missing apps are skipped. -->
     <string-array name="dock_apps">
-        <item>com.jellywatch.tv</item>
         <item>tv.emby.embyatv</item>
-        <item>io.gh.reisxd.tizentube.cobalt</item>
+        <item>com.jellywatch.tv</item>
+        <item>app.birdytv.android.youtube.tv</item>
         <item>com.netflix.ninja</item>
         <item>com.spotify.tv.android</item>
         <item>com.aspiro.tidal</item>

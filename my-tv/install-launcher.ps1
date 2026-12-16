@@ -22,3 +22,10 @@ if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk
 # new launcher opens instantly (stock_home_redirect + home_long_press_home in config.xml).
 # Trade-off: a held Volume key moves one step per press.
 & launcher\build-and-install.ps1 -TvHost $TvHost -StockLauncher none -HomeKeyService
+
+# After a reinstall Android can leave the Home-key helper enabled but not running ("Bound services:{}" in
+# dumpsys accessibility), and Google TV's home then keeps the Home button. Switching it off and on starts it.
+$py = 'tools\venv\Scripts\python.exe'
+& $py -I tools\tv.py "settings put secure enabled_accessibility_services ''; settings put secure enabled_accessibility_services com.gathin.tvhome/.HomeKeyService; settings put secure accessibility_enabled 1"
+Start-Sleep 3
+& $py -I tools\tv.py "dumpsys accessibility | grep -E 'Bound services' | head -1; am start -n com.gathin.tvhome/.MainActivity"
